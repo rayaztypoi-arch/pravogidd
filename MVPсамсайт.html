@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ПравоГид — помощник по защите прав потребителей для малого бизнеса</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f3ea; --paper2:#efeadd; --ink:#16201d; --ink-soft:#3d4a45;
+  --teal:#0c5e52; --teal-dk:#08443b; --teal-lt:#e3efe9;
+  --amber:#b8731e; --amber-lt:#f7ecd9; --danger:#a8392c; --danger-lt:#f6e3df;
+  --ok:#1f7a4d; --line:#d9d2c2; --card:#fffdf7;
+  --shadow:0 1px 2px rgba(20,32,29,.05),0 8px 28px -12px rgba(20,32,29,.18);
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Manrope',system-ui,sans-serif;background:var(--paper);color:var(--ink);
+  -webkit-font-smoothing:antialiased;line-height:1.5;
+  background-image:radial-gradient(circle at 1px 1px,rgba(12,94,82,.05) 1px,transparent 0);
+  background-size:22px 22px;
+}
+.serif{font-family:'Fraunces',Georgia,serif}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.app{display:flex;min-height:100vh}
+
+/* ===== Sidebar ===== */
+.side{width:268px;flex:0 0 268px;background:var(--teal-dk);color:#e7f1ec;padding:24px 18px;
+  display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 6px 22px}
+.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(140deg,#13aa8e,#0c5e52);
+  display:grid;place-items:center;flex:0 0 38px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.logo svg{width:22px;height:22px}
+.brand h1{font-size:20px;font-weight:600;letter-spacing:-.3px}
+.brand span{font-size:11px;opacity:.65;display:block;font-weight:500;letter-spacing:.3px}
+.nav{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.nav button{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:10px;
+  color:#cfe2da;font-size:14.5px;font-weight:500;text-align:left;transition:.16s;width:100%}
+.nav button svg{width:19px;height:19px;opacity:.85;flex:0 0 19px}
+.nav button:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav button.active{background:#0c5e52;color:#fff;box-shadow:inset 3px 0 0 #4fd1b3}
+.side-foot{margin-top:auto;font-size:11.5px;line-height:1.45;opacity:.55;padding:14px 8px 2px;border-top:1px solid rgba(255,255,255,.1)}
+
+/* ===== Main ===== */
+.main{flex:1;min-width:0;padding:34px 46px 64px;max-width:1080px}
+.topbar{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px;gap:20px;flex-wrap:wrap}
+.topbar .eyebrow{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal)}
+.topbar h2{font-size:30px;font-weight:600;letter-spacing:-.6px;margin-top:5px}
+.topbar p{color:var(--ink-soft);font-size:14.5px;max-width:560px;margin-top:7px}
+.badge{font-size:12px;font-weight:600;background:var(--teal-lt);color:var(--teal-dk);padding:7px 13px;border-radius:99px;white-space:nowrap}
+
+.disclaimer{display:flex;gap:10px;align-items:flex-start;background:var(--amber-lt);border:1px solid #e8d3a8;
+  color:#6e4a14;font-size:12.5px;padding:11px 14px;border-radius:10px;margin-bottom:24px;line-height:1.45}
+.disclaimer svg{width:17px;height:17px;flex:0 0 17px;margin-top:1px}
+
+.view{display:none;animation:fade .35s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* cards */
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.tool-card{cursor:pointer;transition:.18s;display:flex;flex-direction:column;gap:9px}
+.tool-card:hover{transform:translateY(-3px);border-color:var(--teal);box-shadow:0 14px 36px -16px rgba(12,94,82,.4)}
+.tool-card .ic{width:42px;height:42px;border-radius:11px;background:var(--teal-lt);display:grid;place-items:center;margin-bottom:4px}
+.tool-card .ic svg{width:22px;height:22px;color:var(--teal)}
+.tool-card h3{font-size:17.5px;font-weight:600;letter-spacing:-.2px}
+.tool-card p{font-size:13.5px;color:var(--ink-soft);line-height:1.45}
+.tool-card .go{margin-top:auto;font-size:13px;font-weight:600;color:var(--teal);display:flex;align-items:center;gap:5px}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.stat{background:linear-gradient(150deg,#0c5e52,#0a4d44);color:#fff;border-radius:var(--r);padding:20px}
+.stat b{font-family:'Fraunces',serif;font-size:32px;font-weight:600;display:block;letter-spacing:-.5px}
+.stat span{font-size:13px;opacity:.82;display:block;margin-top:3px}
+
+/* steps / wizard */
+.steps{display:flex;gap:8px;margin-bottom:26px;flex-wrap:wrap}
+.step-pill{font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink-soft);display:flex;gap:7px;align-items:center}
+.step-pill.done{background:var(--teal-lt);border-color:#bcdbcf;color:var(--teal-dk)}
+.step-pill.now{background:var(--teal);border-color:var(--teal);color:#fff}
+.step-pill .n{width:18px;height:18px;border-radius:99px;background:rgba(0,0,0,.12);display:grid;place-items:center;font-size:11px}
+.step-pill.now .n{background:rgba(255,255,255,.25)}
+
+.q-title{font-size:21px;font-weight:600;letter-spacing:-.3px;margin-bottom:5px}
+.q-sub{color:var(--ink-soft);font-size:14px;margin-bottom:20px}
+.opts{display:grid;gap:11px}
+.opt{display:flex;gap:13px;align-items:flex-start;padding:16px 18px;background:#fff;border:1.5px solid var(--line);
+  border-radius:12px;cursor:pointer;transition:.15s;text-align:left;width:100%}
+.opt:hover{border-color:var(--teal);background:var(--teal-lt)}
+.opt .dot{width:20px;height:20px;border-radius:99px;border:2px solid var(--line);flex:0 0 20px;margin-top:1px;transition:.15s}
+.opt:hover .dot{border-color:var(--teal)}
+.opt.sel{border-color:var(--teal);background:var(--teal-lt)}
+.opt.sel .dot{border-color:var(--teal);background:var(--teal);box-shadow:inset 0 0 0 3px var(--teal-lt)}
+.opt b{font-size:15px;font-weight:600;display:block}
+.opt small{color:var(--ink-soft);font-size:13px}
+
+.btn{background:var(--teal);color:#fff;font-weight:600;font-size:14.5px;padding:12px 22px;border-radius:10px;
+  display:inline-flex;align-items:center;gap:8px;transition:.16s;box-shadow:0 4px 12px -4px rgba(12,94,82,.5)}
+.btn:hover{background:var(--teal-dk);transform:translateY(-1px)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--teal);background:var(--teal-lt)}
+.btn-row{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+
+/* result */
+.verdict{border-radius:var(--r);padding:22px 24px;margin-bottom:18px;border:1.5px solid}
+.verdict.obliged{background:var(--danger-lt);border-color:#e2b3aa}
+.verdict.notobliged{background:var(--teal-lt);border-color:#bcdbcf}
+.verdict.depends{background:var(--amber-lt);border-color:#e8d3a8}
+.verdict .vh{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+.verdict .vh .tag{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:5px 11px;border-radius:99px;color:#fff}
+.verdict.obliged .tag{background:var(--danger)}
+.verdict.notobliged .tag{background:var(--ok)}
+.verdict.depends .tag{background:var(--amber)}
+.verdict h3{font-size:20px;font-weight:600;letter-spacing:-.3px}
+.verdict p{font-size:14.5px;color:var(--ink-soft);line-height:1.55}
+.legal-list{display:grid;gap:12px;margin:18px 0}
+.legal-item{display:flex;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:15px 17px}
+.legal-item .li-ic{width:34px;height:34px;border-radius:9px;background:var(--teal-lt);display:grid;place-items:center;flex:0 0 34px}
+.legal-item .li-ic svg{width:18px;height:18px;color:var(--teal)}
+.legal-item h4{font-size:14px;font-weight:700;margin-bottom:3px}
+.legal-item p{font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+.law-ref{font-size:12px;font-weight:600;color:var(--teal);background:var(--teal-lt);padding:3px 9px;border-radius:6px;display:inline-block;margin-top:6px}
+
+/* forms */
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--ink)}
+.field input,.field select,.field textarea{width:100%;font-family:inherit;font-size:14px;padding:11px 13px;
+  border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);transition:.15s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-lt)}
+.field textarea{resize:vertical;min-height:84px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* doc preview */
+.doc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:38px 44px;font-size:14px;line-height:1.65;
+  box-shadow:var(--shadow);white-space:pre-wrap;font-family:'Manrope',serif;color:#1c2723;min-height:200px}
+.doc .doch{text-align:right;color:var(--ink-soft);font-size:13.5px;margin-bottom:18px}
+.doc .doctitle{text-align:center;font-weight:700;font-size:15px;margin:18px 0;text-transform:uppercase;letter-spacing:.5px}
+
+/* checklist */
+.check{display:flex;gap:14px;align-items:flex-start;padding:15px 16px;border-bottom:1px solid var(--line)}
+.check:last-child{border-bottom:none}
+.check input{appearance:none;width:23px;height:23px;flex:0 0 23px;border:2px solid var(--line);border-radius:7px;
+  margin-top:1px;cursor:pointer;transition:.15s;position:relative}
+.check input:checked{background:var(--teal);border-color:var(--teal)}
+.check input:checked::after{content:"✓";color:#fff;position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:700}
+.check .ctxt b{font-size:14.5px;font-weight:600;display:block}
+.check .ctxt small{font-size:12.5px;color:var(--ink-soft);display:block;margin-top:2px}
+.check .pen{font-size:11.5px;font-weight:600;color:var(--danger);background:var(--danger-lt);padding:3px 8px;border-radius:6px;margin-top:6px;display:inline-block}
+.gauge{display:flex;align-items:center;gap:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:20px}
+.ring{--p:0;width:96px;height:96px;flex:0 0 96px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--teal) calc(var(--p)*1%),var(--paper2) 0);transition:.5s}
+.ring i{width:74px;height:74px;background:var(--card);border-radius:50%;display:grid;place-items:center;font-family:'Fraunces',serif;font-size:24px;font-weight:600;font-style:normal}
+.gauge .gtxt h3{font-size:18px;font-weight:600;margin-bottom:3px}
+.gauge .gtxt p{font-size:13.5px;color:var(--ink-soft)}
+.risk-tag{font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;display:inline-block;margin-top:8px}
+
+/* knowledge */
+.kb{display:grid;gap:14px}
+.kb-card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.kb-q{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 20px;cursor:pointer;font-weight:600;font-size:15px}
+.kb-q .chev{transition:.25s;flex:0 0 18px}
+.kb-card.open .chev{transform:rotate(180deg)}
+.kb-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 20px}
+.kb-card.open .kb-a{max-height:600px;padding:0 20px 18px}
+.kb-a p{font-size:14px;color:var(--ink-soft);line-height:1.6}
+.kb-a .law-ref{margin-top:10px}
+
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;
+  padding:13px 22px;border-radius:11px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.3s;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.mobtog{display:none}
+@media(max-width:880px){
+  .side{position:fixed;left:0;top:0;z-index:50;transform:translateX(-100%);transition:.25s}
+  .side.open{transform:none}
+  .main{padding:20px 18px 60px}
+  .mobtog{display:grid;place-items:center;position:fixed;top:14px;right:14px;z-index:60;width:44px;height:44px;
+    border-radius:11px;background:var(--teal);color:#fff;box-shadow:var(--shadow)}
+  .g3,.g2,.two-col,.stat-row{grid-template-columns:1fr}
+  .topbar h2{font-size:24px}
+  .doc{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+<button class="mobtog" onclick="document.querySelector('.side').classList.toggle('open')" aria-label="меню">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+</button>
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="side">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div><h1 class="serif">ПравоГид</h1><span>защита прав потребителей · для бизнеса</span></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      MVP · LegalTech-проект «Цифровая юриспруденция»<br>Группа 57 · 2026<br>
+      Все данные обрабатываются локально в браузере.
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="disclaimer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      <span>Сервис носит справочно-информационный характер и не заменяет юридическую консультацию. Ответы основаны на Законе РФ «О защите прав потребителей» № 2300-1.</span>
+    </div>
+
+    <!-- HOME -->
+    <section class="view active" id="v-home">
+      <div class="topbar">
+        <div><div class="eyebrow">Цифровой помощник</div>
+          <h2 class="serif">Управляйте претензиями <br>потребителей без юриста</h2>
+          <p>ПравоГид помогает малому бизнесу мгновенно понять свои обязанности по закону, рассчитать сроки и подготовить корректный ответ покупателю.</p>
+        </div>
+        <div class="badge">5 рабочих модулей</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>10 дней</b><span>срок возврата денег по претензии (ст. 22 ЗоЗПП)</span></div>
+        <div class="stat"><b>1% / день</b><span>неустойка за просрочку требования (ст. 23)</span></div>
+        <div class="stat"><b>до 50 000 ₽</b><span>штраф Роспотребнадзора за нарушения (КоАП)</span></div>
+      </div>
+      <div class="grid g3" id="home-tools"></div>
+    </section>
+
+    <!-- WIZARD -->
+    <section class="view" id="v-wizard">
+      <div class="topbar"><div><div class="eyebrow">Модуль 1</div><h2 class="serif">Разбор претензии</h2>
+        <p>Пошаговый разбор ситуации. Определим, обязаны ли вы удовлетворить требование, на основании какой нормы и в какой срок.</p></div></div>
+      <div class="steps" id="wiz-steps"></div>
+      <div class="card" id="wiz-body"></div>
+    </section>
+
+    <!-- DOC BUILDER -->
+    <section class="view" id="v-doc">
+      <div class="topbar"><div><div class="eyebrow">Модуль 2</div><h2 class="serif">Конструктор ответа</h2>
+        <p>Заполните поля — получите готовый ответ на претензию потребителя. Документ можно скопировать или распечатать.</p></div></div>
+      <div class="grid g2" style="align-items:start">
+        <div class="card" id="doc-form"></div>
+        <div>
+          <div class="doc" id="doc-preview"></div>
+          <div class="btn-row">
+            <button class="btn" onclick="copyDoc()"><svg viewBox="0 0 24 24" width="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>Скопировать</button>
+            <button class="btn ghost" onclick="printDoc()">Печать / PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section class="view" id="v-calc">
+      <div class="topbar"><div><div class="eyebrow">Модуль 3</div><h2 class="serif">Калькулятор сроков и неустойки</h2>
+        <p>Рассчитайте предельную дату ответа на требование и размер неустойки за просрочку.</p></div></div>
+      <div class="grid g2" style="align-items:start">
+        <div class="card" id="calc-form"></div>
+        <div class="card" id="calc-result"></div>
+      </div>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section class="view" id="v-check">
+      <div class="topbar"><div><div class="eyebrow">Модуль 4</div><h2 class="serif">Чек-лист «Уголок потребителя»</h2>
+        <p>Проверьте, всё ли оформлено в точке продаж. Снижает риск штрафа при проверке Роспотребнадзора.</p></div></div>
+      <div class="gauge"><div class="ring" id="ring"><i id="ring-val">0%</i></div>
+        <div class="gtxt"><h3 id="gauge-title">Заполните чек-лист</h3><p id="gauge-desc">Отметьте выполненные пункты, чтобы оценить уровень соответствия.</p>
+        <span class="risk-tag" id="risk-tag" style="display:none"></span></div></div>
+      <div class="card" id="check-list" style="padding:6px 22px"></div>
+    </section>
+
+    <!-- KNOWLEDGE -->
+    <section class="view" id="v-kb">
+      <div class="topbar"><div><div class="eyebrow">Модуль 5</div><h2 class="serif">База знаний по ЗоЗПП</h2>
+        <p>Короткие памятки по ключевым ситуациям. Нажмите на вопрос, чтобы раскрыть ответ.</p></div></div>
+      <div class="kb" id="kb-list"></div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ ICONS ============ */
+const I={
+ home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
+ wizard:'<path d="M9 3H5a2 2 0 00-2 2v4M15 3h4a2 2 0 012 2v4M3 15v4a2 2 0 002 2h4M21 15v4a2 2 0 01-2 2h-4"/><circle cx="12" cy="12" r="3"/>',
+ doc:'<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/>',
+ calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M8 18h8"/>',
+ check:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>',
+ kb:'<path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>',
+ scale:'<path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 006 0L7 7zM17 7l-3 7a3 3 0 006 0l-3-7z"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ alert:'<path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h16.9a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+ chev:'<path d="M6 9l6 6 6-6"/>',
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
+};
+function svg(p,w=20){return `<svg viewBox="0 0 24 24" width="${w}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`}
+
+/* ============ NAV ============ */
+const PAGES=[
+ {id:'home',name:'Главная',ic:I.home},
+ {id:'wizard',name:'Разбор претензии',ic:I.wizard},
+ {id:'doc',name:'Конструктор ответа',ic:I.doc},
+ {id:'calc',name:'Калькулятор сроков',ic:I.calc},
+ {id:'check',name:'Чек-лист соответствия',ic:I.check},
+ {id:'kb',name:'База знаний',ic:I.kb},
+];
+const nav=document.getElementById('nav');
+PAGES.forEach(p=>{const b=document.createElement('button');b.innerHTML=svg(p.ic)+`<span>${p.name}</span>`;
+ b.onclick=()=>go(p.id);b.dataset.id=p.id;nav.appendChild(b)});
+function go(id){
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+ document.getElementById('v-'+id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));
+ document.querySelector('.side').classList.remove('open');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+go('home');
+
+/* home tool cards */
+const HT=[
+ {id:'wizard',ic:I.wizard,t:'Разбор претензии',d:'Дерево решений: обязаны ли вы вернуть деньги/обменять товар и на каком основании.'},
+ {id:'doc',ic:I.doc,t:'Конструктор ответа',d:'Готовый юридически корректный ответ на претензию за 1 минуту.'},
+ {id:'calc',ic:I.calc,t:'Калькулятор сроков',d:'Предельная дата ответа и расчёт неустойки за просрочку.'},
+ {id:'check',ic:I.check,t:'Чек-лист соответствия',d:'Оценка риска штрафа Роспотребнадзора по «уголку потребителя».'},
+ {id:'kb',ic:I.kb,t:'База знаний',d:'Памятки по ключевым статьям ЗоЗПП простым языком.'},
+];
+document.getElementById('home-tools').innerHTML=HT.map(h=>`
+ <button class="card tool-card" onclick="go('${h.id}')">
+  <div class="ic">${svg(h.ic,22)}</div><h3 class="serif">${h.t}</h3><p>${h.d}</p>
+  <span class="go">Открыть ${svg(I.arrow,15)}</span></button>`).join('');
+
+/* ============ WIZARD (decision tree) ============ */
+const SIT=[
+ {k:'return_good',t:'Возврат товара надлежащего качества',d:'Покупатель передумал, не подошёл размер/цвет'},
+ {k:'defect',t:'Товар с недостатком (брак)',d:'Покупатель заявляет о поломке или дефекте'},
+ {k:'delay',t:'Просрочка доставки / услуги / работы',d:'Не уложились в срок поставки или оказания услуги'},
+ {k:'repair',t:'Гарантийный ремонт',d:'Покупатель сдал товар на устранение недостатков'},
+ {k:'imposed',t:'Навязанная услуга / отказ от договора',d:'Спор о допуслугах или одностороннем отказе'},
+];
+let wiz={step:0,sit:null,ans:{}};
+const wizSteps=['Ситуация','Уточнения','Решение'];
+
+function renderWiz(){
+ // pills
+ document.getElementById('wiz-steps').innerHTML=wizSteps.map((s,i)=>{
+  let cl=i<wiz.step?'done':(i===wiz.step?'now':'');
+  return `<div class="step-pill ${cl}"><span class="n">${i<wiz.step?'✓':i+1}</span>${s}</div>`}).join('');
+ const body=document.getElementById('wiz-body');
+ if(wiz.step===0){
+  body.innerHTML=`<div class="q-title">С какой ситуацией обратился покупатель?</div>
+   <div class="q-sub">Выберите тип требования — от этого зависит правовая оценка.</div>
+   <div class="opts">${SIT.map(s=>`<button class="opt ${wiz.sit===s.k?'sel':''}" onclick="pickSit('${s.k}')">
+    <span class="dot"></span><span><b>${s.t}</b><small>${s.d}</small></span></button>`).join('')}</div>`;
+ } else if(wiz.step===1){
+  const qs=QUESTIONS[wiz.sit];
+  body.innerHTML=`<div class="q-title">Уточняющие вопросы</div>
+   <div class="q-sub">${SIT.find(s=>s.k===wiz.sit).t}</div>
+   ${qs.map((q,qi)=>`<div style="margin-bottom:22px"><div style="font-weight:600;font-size:15px;margin-bottom:11px">${qi+1}. ${q.q}</div>
+    <div class="opts">${q.opts.map(o=>`<button class="opt ${wiz.ans[q.id]===o.v?'sel':''}" onclick="pickAns('${q.id}','${o.v}')">
+     <span class="dot"></span><span><b>${o.l}</b>${o.s?`<small>${o.s}</small>`:''}</span></button>`).join('')}</div></div>`).join('')}
+   <div class="btn-row"><button class="btn ghost" onclick="wizBack()">Назад</button>
+    <button class="btn" id="wiz-next" onclick="wizResult()" ${qs.every(q=>wiz.ans[q.id])?'':'disabled'}>Получить решение ${svg(I.arrow,16)}</button></div>`;
+ } else {
+  body.innerHTML=renderVerdict(evaluate());
+ }
+}
+function pickSit(k){wiz.sit=k;wiz.ans={};setTimeout(()=>{wiz.step=1;renderWiz()},150)}
+function pickAns(id,v){wiz.ans[id]=v;renderWiz()}
+function wizBack(){wiz.step=0;renderWiz()}
+function wizResult(){wiz.step=2;renderWiz()}
+function wizReset(){wiz={step:0,sit:null,ans:{}};renderWiz()}
+
+/* questions per situation */
+const QUESTIONS={
+ return_good:[
+  {id:'list',q:'Товар входит в перечень невозвратных или является технически сложным?',opts:[
+   {v:'no',l:'Нет, обычный непродовольственный товар',s:'одежда, обувь, посуда, игрушки и т.п.'},
+   {v:'yes',l:'Да',s:'продукты, парфюм/косметика, бельё, ювелирка, лекарства, бытовая электроника и др.'}]},
+  {id:'days',q:'Прошло ли 14 дней с момента покупки (не считая дня покупки)?',opts:[
+   {v:'no',l:'Нет, 14 дней ещё не прошли'},{v:'yes',l:'Да, прошло больше 14 дней'}]},
+  {id:'view',q:'Сохранены товарный вид, потребительские свойства, ярлыки/пломбы?',opts:[
+   {v:'yes',l:'Да, товар не использовался'},{v:'no',l:'Нет, есть следы использования'}]},
+  {id:'channel',q:'Как был продан товар?',opts:[
+   {v:'shop',l:'В обычной точке продаж'},{v:'online',l:'Дистанционно (интернет-магазин)'}]},
+ ],
+ defect:[
+  {id:'complex',q:'Это технически сложный товар?',opts:[
+   {v:'no',l:'Нет',s:'обычный товар'},{v:'yes',l:'Да',s:'авто, смартфоны, ноутбуки, бытовая техника из перечня ПП №924'}]},
+  {id:'days15',q:'Прошло ли 15 дней со дня передачи товара покупателю?',opts:[
+   {v:'no',l:'Нет, в пределах 15 дней'},{v:'yes',l:'Да, прошло более 15 дней'}]},
+  {id:'warranty',q:'Истёк ли гарантийный срок / 2 года с покупки?',opts:[
+   {v:'no',l:'Нет, гарантия действует'},{v:'yes',l:'Да, гарантия истекла (но прошло менее 2 лет)'}]},
+  {id:'essential',q:'Недостаток существенный (неустранимый, повторяющийся, дорогой ремонт)?',opts:[
+   {v:'yes',l:'Да, существенный'},{v:'no',l:'Нет / неизвестно'}]},
+ ],
+ delay:[
+  {id:'type',q:'Что именно просрочено?',opts:[
+   {v:'goods',l:'Передача предоплаченного товара',s:'ст. 23.1 ЗоЗПП'},
+   {v:'service',l:'Оказание услуги / выполнение работы',s:'ст. 28 ЗоЗПП'}]},
+  {id:'demand',q:'Что требует потребитель?',opts:[
+   {v:'newterm',l:'Установить новый срок'},{v:'money',l:'Вернуть уплаченную сумму'},{v:'reduce',l:'Уменьшить цену / возместить расходы'}]},
+ ],
+ repair:[
+  {id:'term',q:'Согласован ли письменный срок ремонта с потребителем?',opts:[
+   {v:'yes',l:'Да, срок указан в договоре/квитанции'},{v:'no',l:'Нет, срок не оговорён'}]},
+  {id:'over',q:'Ремонт длится дольше согласованного срока (или более 45 дней)?',opts:[
+   {v:'no',l:'Нет, в пределах срока'},{v:'yes',l:'Да, срок нарушен'}]},
+  {id:'complex',q:'Товар технически сложный, длительного пользования?',opts:[
+   {v:'yes',l:'Да'},{v:'no',l:'Нет'}]},
+ ],
+ imposed:[
+  {id:'kind',q:'В чём суть спора?',opts:[
+   {v:'addon',l:'Покупателю навязали допуслугу/товар как условие основной покупки'},
+   {v:'refuse',l:'Покупатель отказывается от уже заказанной услуги до её исполнения'}]},
+ ],
+};
+
+/* evaluation engine -> verdict object */
+function evaluate(){
+ const a=wiz.ans;const s=wiz.sit;
+ // helpers for verdict types: obliged / notobliged / depends
+ if(s==='return_good'){
+  if(a.channel==='online'){
+   return V('depends','Особый режим: дистанционная продажа','При покупке через интернет покупатель вправе отказаться от товара надлежащего качества в течение 7 дней после получения без объяснения причин (а если памятка о порядке возврата не была вручена — в течение 3 месяцев). Технически сложные товары и невозвратный перечень здесь не действуют так же, как в офлайне.',
+    [law('Возврат','7 дней на возврат; деньги возвращаются в течение 10 дней за вычетом стоимости доставки','ст. 26.1 ЗоЗПП'),
+     law('Условие','Сохранены товарный вид и потребительские свойства','п. 4 ст. 26.1')],'doc');
+  }
+  if(a.list==='yes')
+   return V('notobliged','Вы не обязаны принимать товар','Товар относится к технически сложным или входит в Перечень непродовольственных товаров надлежащего качества, не подлежащих обмену (ПП РФ № 2463 от 31.12.2020). Возврат и обмен по причине «не подошёл» по закону не производится.',
+    [law('Основание','Перечень товаров, не подлежащих обмену','ст. 25 ЗоЗПП + ПП РФ № 2463'),
+     law('Рекомендация','Вежливо откажите письменно со ссылкой на норму; по доброй воле можете предложить обмен как лояльность','—')],'doc');
+  if(a.days==='yes')
+   return V('notobliged','Срок обмена истёк','С момента покупки прошло более 14 дней. Право на обмен товара надлежащего качества по ст. 25 ЗоЗПП действует только в течение 14 дней, не считая дня покупки.',
+    [law('Основание','14 дней на обмен товара надлежащего качества','ст. 25 ЗоЗПП')],'doc');
+  if(a.view==='no')
+   return V('notobliged','Можно отказать','Товар был в употреблении: не сохранены товарный вид, потребительские свойства, пломбы или ярлыки. Это законное основание для отказа в обмене.',
+    [law('Основание','Условие сохранности товарного вида','п. 1 ст. 25 ЗоЗПП')],'doc');
+  return V('obliged','Требование обоснованно','Покупатель вправе обменять непродовольственный товар надлежащего качества на аналогичный. Если подходящего товара нет в продаже в день обращения — покупатель вправе вернуть деньги.',
+   [law('Обмен','Обмен на аналогичный товар','п. 1 ст. 25 ЗоЗПП'),
+    law('Возврат денег','Если аналога нет — возврат в течение 3 дней','п. 2 ст. 25 ЗоЗПП')],'doc');
+ }
+ if(s==='defect'){
+  if(a.complex==='yes'){
+   if(a.days15==='no')
+    return V('obliged','Покупатель вправе вернуть деньги или заменить товар','Для технически сложного товара в течение 15 дней со дня передачи можно предъявить любое требование при обнаружении любого недостатка — без оценки его существенности.',
+     [law('Возврат денег','В течение 10 дней с момента требования','ст. 22 ЗоЗПП'),
+      law('Замена','В течение 7 дней (до 20 при проверке качества)','ст. 21 ЗоЗПП')],'doc');
+   if(a.essential==='yes'||a.warranty==='no')
+    return V('depends','Требование возможно, но при условиях','По истечении 15 дней технически сложный товар возвращают/меняют только если: недостаток существенный, нарушены сроки ремонта, или товар нельзя использовать более 30 дней в году из-за неоднократных ремонтов. Проверьте, выполняется ли хотя бы одно условие, и проведите проверку качества.',
+     [law('Условия','Существенный недостаток / срыв сроков ремонта / >30 дней простоя в год','п. 1 ст. 18 ЗоЗПП'),
+      law('Проверка','Вправе провести проверку качества и экспертизу','ст. 18 ЗоЗПП')],'doc');
+   return V('notobliged','Скорее всего, можно отказать','Прошло более 15 дней, недостаток не заявлен как существенный, нарушений сроков ремонта нет. Для возврата технически сложного товара оснований недостаточно — но назначьте проверку качества прежде, чем отказывать.',
+    [law('Основание','Ограничения по технически сложным товарам','п. 1 ст. 18 ЗоЗПП')],'doc');
+  }
+  // обычный товар
+  if(a.warranty==='yes')
+   return V('depends','Бремя доказывания на потребителе','Гарантийный срок истёк, но 2 года ещё не прошли. Покупатель вправе предъявить требование, однако обязан сам доказать, что недостаток возник до передачи товара (например, экспертизой).',
+    [law('Право','Требование в пределах 2 лет','п. 5 ст. 19 ЗоЗПП'),
+     law('Доказывание','Доказывает потребитель','п. 6 ст. 18 ЗоЗПП')],'doc');
+  return V('obliged','Требование обоснованно','Недостаток обнаружен в гарантийный срок. Бремя доказывания причины недостатка лежит на продавце. Покупатель вправе выбрать: замену, ремонт, уменьшение цены или возврат денег.',
+   [law('Выбор требования','Право выбора у потребителя','п. 1 ст. 18 ЗоЗПП'),
+    law('Срок возврата денег','10 дней','ст. 22 ЗоЗПП'),
+    law('Экспертиза','Проводится за счёт продавца в период гарантии','п. 5 ст. 18 ЗоЗПП')],'doc');
+ }
+ if(s==='delay'){
+  const rate=a.type==='goods'?'0,5% от суммы предоплаты за каждый день':'3% от цены работы/услуги за каждый день (но не более цены)';
+  const art=a.type==='goods'?'ст. 23.1 ЗоЗПП':'ст. 28 ЗоЗПП';
+  let title='Требование обоснованно — срок нарушен';
+  let extra=[];
+  if(a.demand==='money') extra=[law('Возврат','Вернуть сумму в течение 10 дней','ст. 22 / 23.1 / 31 ЗоЗПП')];
+  if(a.demand==='newterm') extra=[law('Новый срок','Согласовать и зафиксировать новый срок письменно','ст. 28 ЗоЗПП')];
+  if(a.demand==='reduce') extra=[law('Уменьшение','Соразмерно уменьшить цену','ст. 28 ЗоЗПП')];
+  return V('obliged',title,'При нарушении срока потребитель вправе выбрать одно из требований. За каждый день просрочки начисляется неустойка. Удовлетворите требование добровольно, чтобы избежать неустойки и судебного штрафа.',
+   [law('Неустойка',rate,art),...extra,
+    law('Судебный штраф','Дополнительно 50% от присуждённого, если дело дойдёт до суда','п. 6 ст. 13 ЗоЗПП')],'calc');
+ }
+ if(s==='repair'){
+  if(a.over==='yes')
+   return V('obliged','Срок ремонта нарушен — у потребителя расширенные права','Нарушение согласованного срока устранения недостатков (или превышение 45 дней) даёт потребителю право требовать возврат денег или замену товара, а также неустойку 1% в день.',
+    [law('Предел срока','Не более 45 дней; для тех. сложных — основание для возврата','ст. 20 ЗоЗПП'),
+     law('Неустойка','1% цены товара за каждый день просрочки','ст. 23 ЗоЗПП'),
+     ...(a.complex==='yes'?[law('Подменный товар','По требованию выдать аналог на время ремонта — 3 дня','п. 2 ст. 20 ЗоЗПП')]:[])],'calc');
+  return V('depends','Срок пока не нарушен','Если письменный срок не согласован, недостатки устраняются незамедлительно — в минимально необходимый срок, но не более 45 дней. Зафиксируйте срок письменно и соблюдайте его.',
+   [law('Срок','Незамедлительно, максимум 45 дней','п. 1 ст. 20 ЗоЗПП'),
+    ...(a.complex==='yes'?[law('Подменный товар','По требованию — аналог на время ремонта (3 дня)','п. 2 ст. 20 ЗоЗПП')]:[])],'doc');
+ }
+ if(s==='imposed'){
+  if(a.kind==='addon')
+   return V('obliged','Навязывание запрещено','Продавец не вправе обусловливать покупку одного товара/услуги обязательным приобретением другого. Покупатель вправе требовать возврат уплаченного за навязанное и возмещение убытков.',
+    [law('Запрет','Нельзя навязывать допуслуги','п. 2 ст. 16 ЗоЗПП'),
+     law('Последствие','Возврат уплаченного за навязанное + убытки','п. 1 ст. 16 ЗоЗПП')],'doc');
+  return V('depends','Отказ возможен с оплатой фактических расходов','Потребитель вправе отказаться от услуги в любое время до её исполнения, оплатив фактически понесённые исполнителем расходы. Сумму удержания нужно обосновать документально.',
+   [law('Право отказа','Отказ в любой момент до исполнения','ст. 32 ЗоЗПП'),
+    law('Удержание','Только фактически понесённые и подтверждённые расходы','ст. 32 ЗоЗПП')],'doc');
+ }
+}
+function law(h,p,r){return {h,p,r}}
+function V(type,h,p,items,next){return {type,h,p,items,next}}
+
+function renderVerdict(v){
+ const tag=v.type==='obliged'?'Требование обоснованно':v.type==='notobliged'?'Можно отказать':'Зависит от условий';
+ return `<div class="verdict ${v.type}">
+   <div class="vh"><span class="tag">${tag}</span></div>
+   <h3 class="serif">${v.h}</h3><p style="margin-top:7px">${v.p}</p></div>
+  <div class="legal-list">${v.items.map(it=>`<div class="legal-item">
+   <div class="li-ic">${svg(I.scale,18)}</div>
+   <div><h4>${it.h}</h4><p>${it.p}</p><span class="law-ref">${it.r}</span></div></div>`).join('')}</div>
+  <div class="btn-row">
+   <button class="btn" onclick="go('${v.next}')">${v.next==='calc'?'Рассчитать сроки и неустойку':'Сформировать ответ на претензию'} ${svg(I.arrow,16)}</button>
+   <button class="btn ghost" onclick="wizReset()">Новый разбор</button></div>
+  <p style="font-size:12px;color:var(--ink-soft);margin-top:16px">Оценка предварительная. В спорных случаях проведите проверку качества/экспертизу и зафиксируйте позицию письменно.</p>`;
+}
+renderWiz();
+
+/* ============ DOC BUILDER ============ */
+const docModel={org:'',ogrn:'',addr:'',fio:'',date:'',subject:'',decision:'accept',custom:''};
+const DEC={
+ accept:'рассмотрев Вашу претензию, сообщаем, что заявленное требование признано обоснованным и будет удовлетворено в установленный законом срок.',
+ partial:'рассмотрев Вашу претензию, сообщаем, что требование удовлетворяется частично. Основания и порядок изложены ниже.',
+ reject:'рассмотрев Вашу претензию, сообщаем об отказе в удовлетворении требования по изложенным ниже основаниям.',
+ check:'для рассмотрения Вашего требования назначается проверка качества товара. О дате и месте Вы будете уведомлены дополнительно. Вы вправе присутствовать при проверке.'
+};
+function renderDocForm(){
+ document.getElementById('doc-form').innerHTML=`
+  <div class="two-col">
+   <div class="field"><label>Наименование продавца (ИП/ООО)</label><input id="f-org" placeholder="ИП Иванов И.И." value="${docModel.org}"></div>
+   <div class="field"><label>ОГРН / ОГРНИП</label><input id="f-ogrn" placeholder="3041650..." value="${docModel.ogrn}"></div>
+  </div>
+  <div class="field"><label>Адрес продавца</label><input id="f-addr" placeholder="г. Казань, ул. ..." value="${docModel.addr}"></div>
+  <div class="two-col">
+   <div class="field"><label>ФИО потребителя</label><input id="f-fio" placeholder="Петров Пётр Петрович" value="${docModel.fio}"></div>
+   <div class="field"><label>Дата претензии</label><input id="f-date" type="date" value="${docModel.date}"></div>
+  </div>
+  <div class="field"><label>Суть требования покупателя</label><textarea id="f-subject" placeholder="Возврат денежных средств за товар ...">${docModel.subject}</textarea></div>
+  <div class="field"><label>Ваше решение</label>
+   <select id="f-decision">
+    <option value="accept">Удовлетворить полностью</option>
+    <option value="partial">Удовлетворить частично</option>
+    <option value="reject">Отказать</option>
+    <option value="check">Назначить проверку качества</option>
+   </select></div>
+  <div class="field"><label>Дополнительное обоснование (необязательно)</label><textarea id="f-custom" placeholder="Ссылки на нормы, расчёты, сроки выплаты...">${docModel.custom}</textarea></div>`;
+ ['org','ogrn','addr','fio','date','subject','decision','custom'].forEach(k=>{
+  const el=document.getElementById('f-'+k);el.value=docModel[k]||el.value;
+  el.addEventListener('input',()=>{docModel[k]=el.value;renderDocPreview()});
+  el.addEventListener('change',()=>{docModel[k]=el.value;renderDocPreview()});
+ });
+ document.getElementById('f-decision').value=docModel.decision;
+ renderDocPreview();
+}
+function fmtDate(d){if(!d)return '«___» __________ 20__ г.';const [y,m,da]=d.split('-');const M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];return `«${+da}» ${M[+m-1]} ${y} г.`}
+function renderDocPreview(){
+ const m=docModel;const today=new Date();
+ const out=`${m.org||'____________________'}
+${m.addr?m.addr+'\n':''}${m.ogrn?'ОГРН/ОГРНИП: '+m.ogrn:''}
+
+Потребителю: ${m.fio||'____________________'}
+
+ОТВЕТ НА ПРЕТЕНЗИЮ
+от ${fmtDate(m.date)}
+
+Уважаемый(ая) ${m.fio||'потребитель'}!
+
+На Вашу претензию${m.subject?' по вопросу: «'+m.subject+'»':''}, ${DEC[m.decision]}
+
+${m.custom?m.custom+'\n\n':''}Настоящий ответ подготовлен в соответствии с Законом РФ «О защите прав потребителей» от 07.02.1992 № 2300-1.
+
+С уважением,
+${m.org||'____________________'}
+${fmtDate(today.toISOString().slice(0,10))}
+_______________ /__________________/`;
+ document.getElementById('doc-preview').textContent=out;
+}
+function copyDoc(){const t=document.getElementById('doc-preview').textContent;
+ navigator.clipboard.writeText(t).then(()=>toast('Документ скопирован в буфер обмена')).catch(()=>toast('Выделите текст и скопируйте вручную'))}
+function printDoc(){const t=document.getElementById('doc-preview').textContent;
+ const w=window.open('','_blank');w.document.write('<pre style="font:14px/1.6 Georgia,serif;white-space:pre-wrap;padding:40px">'+t.replace(/</g,'&lt;')+'</pre>');w.document.close();w.print()}
+renderDocForm();
+
+/* ============ CALCULATOR ============ */
+const calcModel={date:new Date().toISOString().slice(0,10),demand:'money',sum:'',rate:'1'};
+const DEMANDS={money:{l:'Возврат денег',days:10,art:'ст. 22 ЗоЗПП'},replace:{l:'Замена товара',days:7,art:'ст. 21 ЗоЗПП'},repair:{l:'Устранение недостатков',days:45,art:'ст. 20 ЗоЗПП'},reduce:{l:'Уменьшение цены',days:10,art:'ст. 22 ЗоЗПП'}};
+function renderCalcForm(){
+ document.getElementById('calc-form').innerHTML=`
+  <div class="field"><label>Дата получения претензии</label><input id="c-date" type="date" value="${calcModel.date}"></div>
+  <div class="field"><label>Требование потребителя</label>
+   <select id="c-demand">${Object.entries(DEMANDS).map(([k,v])=>`<option value="${k}">${v.l} — ${v.days} дн. (${v.art})</option>`).join('')}</select></div>
+  <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
+  <div style="font-weight:600;font-size:14px;margin-bottom:12px">Расчёт неустойки (если срок нарушен)</div>
+  <div class="two-col">
+   <div class="field"><label>Цена товара / услуги, ₽</label><input id="c-sum" type="number" min="0" placeholder="35000" value="${calcModel.sum}"></div>
+   <div class="field"><label>Ставка неустойки, %/день</label>
+    <select id="c-rate"><option value="1">1% (товар, ст. 23)</option><option value="3">3% (услуги/работы, ст. 28)</option><option value="0.5">0,5% (предоплата товара, ст. 23.1)</option></select></div>
+  </div>`;
+ ['date','demand','sum','rate'].forEach(k=>{const el=document.getElementById('c-'+k);el.value=calcModel[k];
+  el.addEventListener('input',()=>{calcModel[k]=el.value;renderCalcResult()});el.addEventListener('change',()=>{calcModel[k]=el.value;renderCalcResult()})});
+ renderCalcResult();
+}
+function renderCalcResult(){
+ const m=calcModel;const d=DEMANDS[m.demand];
+ const start=new Date(m.date);const due=new Date(start);due.setDate(due.getDate()+d.days);
+ const today=new Date();today.setHours(0,0,0,0);
+ const overdue=Math.max(0,Math.floor((today-due)/86400000));
+ const sum=parseFloat(m.sum)||0;const rate=parseFloat(m.rate);
+ let penalty=Math.round(sum*rate/100*overdue);
+ if(m.rate==='3'&&penalty>sum)penalty=sum; // неустойка по ст.28 не более цены
+ const fmt=n=>n.toLocaleString('ru-RU');
+ const dueStr=due.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+ document.getElementById('calc-result').innerHTML=`
+  <div class="legal-item" style="background:var(--teal-lt);border-color:#bcdbcf">
+   <div class="li-ic" style="background:#fff">${svg(I.clock,18)}</div>
+   <div><h4>Ответить нужно до</h4><p style="font-size:18px;font-weight:700;color:var(--teal-dk)">${dueStr}</p>
+   <span class="law-ref">${d.l} — ${d.days} дн., ${d.art}</span></div></div>
+  ${overdue>0?`<div class="verdict obliged" style="margin-top:14px"><div class="vh"><span class="tag">Просрочка</span></div>
+   <h3 class="serif" style="font-size:17px">Срок нарушен на ${overdue} дн.</h3>
+   <p style="margin-top:6px">Накопленная неустойка по состоянию на сегодня:</p>
+   <p style="font-family:'Fraunces',serif;font-size:30px;font-weight:600;color:var(--danger);margin-top:6px">${fmt(penalty)} ₽</p>
+   <p style="font-size:12.5px;margin-top:8px">${fmt(sum)} ₽ × ${rate}% × ${overdue} дн.${m.rate==='3'&&sum&&penalty===sum?' (ограничено ценой услуги)':''}</p></div>`
+  :`<div class="verdict notobliged" style="margin-top:14px"><div class="vh"><span class="tag">В сроке</span></div>
+   <h3 class="serif" style="font-size:17px">Срок ещё не нарушен</h3>
+   <p style="margin-top:6px">Удовлетворите требование добровольно до указанной даты — тогда неустойка и судебный штраф 50% (п. 6 ст. 13 ЗоЗПП) не начисляются.</p></div>`}
+  <p style="font-size:12px;color:var(--ink-soft);margin-top:14px">Расчёт ориентировочный. Сроки исчисляются в календарных днях со дня предъявления требования.</p>`;
+}
+renderCalcForm();
+
+/* ============ CHECKLIST ============ */
+const CHECKS=[
+ {t:'Вывеска: фирменное наименование, режим работы, адрес',s:'Обязательная информация об изготовителе/продавце',pen:'ст. 9 ЗоЗПП · риск штрафа по ст. 14.8 КоАП'},
+ {t:'Сведения об ОГРН/ОГРНИП и ИНН на видном месте',s:'Для ИП — ФИО и данные о регистрации',pen:'ст. 9 ЗоЗПП'},
+ {t:'Книга отзывов и предложений доступна по требованию',s:'Выдаётся покупателю по первому требованию',pen:'Правила продажи · ст. 14.15 КоАП'},
+ {t:'Ценники оформлены единообразно, с ценой в рублях',s:'Наименование, сорт, цена за единицу',pen:'ст. 10 ЗоЗПП · ст. 14.15 КоАП'},
+ {t:'Полная информация о товаре (состав, срок, изготовитель)',s:'На русском языке, в доступной форме',pen:'ст. 8–10 ЗоЗПП · до 50 000 ₽ для ЮЛ по ст. 14.8'},
+ {t:'Информация о ЗоЗПП и контактах Роспотребнадзора',s:'Текст закона/выдержки в уголке потребителя',pen:'рекомендуется'},
+ {t:'Утверждён порядок работы с претензиями и сроки ответа',s:'Внутренний регламент + шаблоны ответов',pen:'снижает риск неустойки по ст. 23'},
+ {t:'Получаются согласия на обработку персональных данных',s:'При сборе ПДн покупателей (доставка, гарантия)',pen:'ст. 9 ФЗ-152 · до 700 000 ₽ по ст. 13.11 КоАП'},
+];
+function renderChecks(){
+ document.getElementById('check-list').innerHTML=CHECKS.map((c,i)=>`<label class="check">
+  <input type="checkbox" data-i="${i}" onchange="updateGauge()">
+  <div class="ctxt"><b>${c.t}</b><small>${c.s}</small><span class="pen">${c.pen}</span></div></label>`).join('');
+}
+function updateGauge(){
+ const boxes=[...document.querySelectorAll('#check-list input')];
+ const done=boxes.filter(b=>b.checked).length;const total=boxes.length;
+ const pct=Math.round(done/total*100);
+ document.getElementById('ring').style.setProperty('--p',pct);
+ document.getElementById('ring-val').textContent=pct+'%';
+ const ring=document.getElementById('ring');
+ let risk,rcolor,rbg,desc,title;
+ if(pct>=85){risk='Низкий риск';rcolor='#1f7a4d';rbg='#e3efe9';title='Высокий уровень соответствия';desc='Бизнес в основном соответствует требованиям ЗоЗПП.';ring.style.setProperty('--teal','#1f7a4d')}
+ else if(pct>=50){risk='Средний риск';rcolor='#b8731e';rbg='#f7ecd9';title='Есть пробелы в соответствии';desc='Закройте оставшиеся пункты, чтобы снизить риск предписаний.';ring.style.setProperty('--teal','#b8731e')}
+ else{risk='Высокий риск';rcolor='#a8392c';rbg='#f6e3df';title='Высокий риск штрафа';desc='Большинство требований не выполнено — вероятны предписания и штрафы при проверке.';ring.style.setProperty('--teal','#a8392c')}
+ document.getElementById('gauge-title').textContent=title;
+ document.getElementById('gauge-desc').textContent=desc+` Выполнено ${done} из ${total}.`;
+ const tag=document.getElementById('risk-tag');tag.style.display='inline-block';tag.textContent=risk;
+ tag.style.color=rcolor;tag.style.background=rbg;
+}
+renderChecks();
+
+/* ============ KNOWLEDGE BASE ============ */
+const KB=[
+ {q:'В какой срок нужно вернуть деньги по претензии?',a:'Требование о возврате уплаченной суммы продавец обязан удовлетворить в течение 10 дней со дня предъявления. За просрочку начисляется неустойка 1% от цены товара за каждый день.',r:'ст. 22, ст. 23 ЗоЗПП'},
+ {q:'Покупатель потерял чек — обязаны ли мы что-то делать?',a:'Да. Отсутствие кассового или товарного чека не является основанием для отказа. Факт покупки можно подтвердить иными доказательствами: свидетельскими показаниями, выпиской по карте, фото и т. п.',r:'п. 5 ст. 18, п. 1 ст. 25 ЗоЗПП'},
+ {q:'Какие товары нельзя обменять или вернуть, если они надлежащего качества?',a:'Не подлежат обмену технически сложные товары, парфюмерия и косметика, бельё, чулочно-носочные изделия, ювелирные изделия, лекарства, предметы личной гигиены, продукты и ряд других позиций из утверждённого Перечня.',r:'ст. 25 ЗоЗПП + ПП РФ № 2463 от 31.12.2020'},
+ {q:'Что считается технически сложным товаром?',a:'Перечень закрытый: легковые авто, компьютеры и ноутбуки, смартфоны, телевизоры, холодильники, стиральные машины и др. Для них действует особый, более строгий для покупателя режим возврата.',r:'ПП РФ № 924 от 10.11.2011'},
+ {q:'Покупатель угрожает Роспотребнадзором и судом. Что делать?',a:'Дайте письменный мотивированный ответ в срок. Если требование законно — удовлетворите добровольно: это исключает неустойку и судебный штраф 50% от присуждённой суммы. Если отказываете — обоснуйте ссылками на нормы и сохраните доказательства.',r:'п. 6 ст. 13 ЗоЗПП'},
+ {q:'Кто оплачивает экспертизу товара с недостатком?',a:'В период гарантийного срока экспертизу проводит и оплачивает продавец. Если экспертиза покажет, что недостаток возник по вине покупателя, он обязан возместить расходы на экспертизу.',r:'п. 5 ст. 18 ЗоЗПП'},
+ {q:'Какие данные покупателей мы вправе собирать и как их защищать?',a:'Собирайте только данные, необходимые для исполнения договора (ФИО, контакты, адрес доставки). Требуется согласие на обработку ПДн, политика конфиденциальности и меры защиты. Нарушения караются штрафами до 700 000 ₽.',r:'ФЗ-152 «О персональных данных», ст. 13.11 КоАП'},
+];
+document.getElementById('kb-list').innerHTML=KB.map(k=>`<div class="kb-card">
+ <div class="kb-q" onclick="this.parentElement.classList.toggle('open')">${k.q}<span class="chev">${svg(I.chev,18)}</span></div>
+ <div class="kb-a"><p>${k.a}</p><span class="law-ref">${k.r}</span></div></div>`).join('');
+
+/* ============ TOAST ============ */
+let tt;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+</script>
+</body>
+</html>
